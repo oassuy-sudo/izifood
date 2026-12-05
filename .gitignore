@@ -1,0 +1,5 @@
+# Keep local price audit workbook and Excel lock files out of the public repository.
+*.xlsx
+~$*
+*.inspect.ndjson
+
