@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#3D3D3D">
+  <meta name="description" content="IZIFOOD — рацион под цель, предпочтения и бюджет.">
+  <title>IZIFOOD — твой рацион</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./data.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="IZIFOOD, главная">
+        <span class="brand-mark">I</span>
+        <span>IZI<span class="brand-light">FOOD</span></span>
+      </a>
+      <div class="topbar-right">
+        <span id="save-status" class="save-status" aria-live="polite">Локальный профиль</span>
+        <button class="quiet-button" type="button" id="export-button">Экспорт</button>
+        <button class="quiet-button" type="button" id="import-button">Импорт</button>
+        <input id="import-file" type="file" accept="application/json,.json" hidden>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar">
+        <div class="sidebar-label">МОЙ IZIFOOD</div>
+        <nav class="main-nav" aria-label="Разделы приложения">
+          <button type="button" class="nav-button active" data-view="profile" aria-current="page"><span class="nav-dot"></span>Настроить профиль</button>
+          <button type="button" class="nav-button" data-view="menu"><span class="nav-dot"></span>Меню недели</button>
+          <button type="button" class="nav-button" data-view="shopping"><span class="nav-dot"></span>Покупки</button>
+          <button type="button" class="nav-button" data-view="history"><span class="nav-dot"></span>История</button>
+        </nav>
+        <div class="sidebar-bottom">
+          <div class="privacy-note"><span class="privacy-mark"></span><span>Профиль хранится в этом браузере</span></div>
+          <button type="button" class="text-button" id="clear-data">Удалить мои данные</button>
+        </div>
+      </aside>
+
+      <main class="main-content" id="main-content">
+        <div id="screen" aria-live="polite"></div>
+      </main>
+    </div>
+  </div>
+
+  <dialog id="recipe-dialog" class="recipe-dialog">
+    <form method="dialog" class="dialog-close-row"><button class="icon-close" aria-label="Закрыть рецепт">×</button></form>
+    <div id="recipe-content"></div>
+  </dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
+
